@@ -1,5 +1,34 @@
 # Configuration
 
+## Preferences Dialog
+
+Claude Pulse has a built-in preferences dialog accessible from the **GNOME Extensions** app. Click the settings gear icon next to Claude Pulse.
+
+### Available settings
+
+| Setting | Default | Description |
+|---|---|---|
+| **Enable notifications** | On | Show desktop notifications when agents finish |
+| **Stale agent timeout** | 30 min | Auto-remove agents running longer than this. 0 = disabled |
+| **Max events file size** | 100 KB | Truncate events file when idle and exceeding this size. 0 = disabled |
+
+Settings are stored via GSettings and persist across sessions.
+
+### Command-line access
+
+You can also read/write settings via `gsettings`:
+
+```bash
+# View all settings
+gsettings list-keys org.gnome.shell.extensions.claude-pulse
+
+# Get a value
+gsettings get org.gnome.shell.extensions.claude-pulse stale-agent-timeout
+
+# Set a value (in seconds)
+gsettings set org.gnome.shell.extensions.claude-pulse stale-agent-timeout 3600
+```
+
 ## Multi-Profile Support
 
 Claude Pulse automatically detects all Claude Code configuration directories:
@@ -38,9 +67,7 @@ If you create a new Claude Code configuration (e.g. `~/.claude-client`), re-run 
 bash scripts/install.sh
 ```
 
-It will detect the new directory and configure hooks for it.
-
-## Events File Location
+## Events File
 
 Events are stored at:
 
@@ -48,15 +75,9 @@ Events are stored at:
 ~/.local/share/claude-pulse/events.jsonl
 ```
 
-Or if `XDG_DATA_HOME` is set:
-
-```
-$XDG_DATA_HOME/claude-pulse/events.jsonl
-```
-
 ### File format
 
-Each line is a JSON object with one of these event types:
+Each line is a JSON object:
 
 ```json
 {"event":"SubagentStart","agent_id":"...","agent_type":"Explore","session_id":"...","cwd":"...","timestamp":"...","profile":"pro"}
@@ -65,22 +86,14 @@ Each line is a JSON object with one of these event types:
 {"event":"SessionEnd","session_id":"...","cwd":"...","timestamp":"...","profile":"pro"}
 ```
 
-### Clearing events
+### Auto-rotation
 
-To reset the events file:
+When no agents or sessions are active and the file exceeds the configured max size (default 100 KB), the extension automatically truncates it. This prevents unbounded growth.
+
+### Manual reset
 
 ```bash
 rm ~/.local/share/claude-pulse/events.jsonl
 ```
 
 The extension will recreate it automatically.
-
-## Hook Script
-
-The hook script is installed at:
-
-```
-~/.local/bin/claude-pulse-hook.sh
-```
-
-It requires `jq` to parse and reshape the JSON input from Claude Code.

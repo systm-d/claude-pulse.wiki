@@ -1,16 +1,14 @@
 # Roadmap
 
-## v1.1.0 — Polish & Stability
+## ~~v1.1.0 — Polish & Stability~~ ✅ Released
 
-Focus: bug fixes, UI improvements, and getting ready for wider distribution.
-
-| Issue | Title | Priority |
+| Issue | Title | Status |
 |---|---|---|
-| [#1](https://github.com/delfour-co/claude-pulse/issues/1) | Custom panel icon | Medium |
-| [#2](https://github.com/delfour-co/claude-pulse/issues/2) | Stale agent cleanup | High |
-| [#3](https://github.com/delfour-co/claude-pulse/issues/3) | Events file rotation | High |
-| [#4](https://github.com/delfour-co/claude-pulse/issues/4) | Publish to GNOME Extensions | Medium |
-| [#5](https://github.com/delfour-co/claude-pulse/issues/5) | Preferences UI | Low |
+| [#1](https://github.com/delfour-co/claude-pulse/issues/1) | Custom panel icon | ✅ Done |
+| [#2](https://github.com/delfour-co/claude-pulse/issues/2) | Stale agent cleanup | ✅ Done |
+| [#3](https://github.com/delfour-co/claude-pulse/issues/3) | Events file rotation | ✅ Done |
+| [#4](https://github.com/delfour-co/claude-pulse/issues/4) | Publish to GNOME Extensions | Open |
+| [#5](https://github.com/delfour-co/claude-pulse/issues/5) | Preferences UI | ✅ Done |
 
 ## v1.2.0 — Enhanced Monitoring
 
