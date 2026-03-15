@@ -6,7 +6,7 @@
 ## ~~v2.0.0 — Multi-Platform~~ ✅
 ## ~~v2.1.0 — Deep Observability~~ ✅ Released
 
-23 of 24 planned issues completed. 4 milestones shipped.
+23 of 24 planned issues completed. 5 milestones shipped.
 
 | Milestone | Issues | Status |
 |---|---|---|

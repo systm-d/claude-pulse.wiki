@@ -1,6 +1,8 @@
 # How It Works
 
-Claude Pulse uses a simple pipeline: **hooks → JSONL → extension**.
+Claude Pulse uses a simple pipeline: **hooks → JSONL → frontend**.
+
+The hook script captures 13 event types from Claude Code and writes them to a single JSONL file. Platform-specific frontends (GNOME, Waybar, Quickshell, KDE) watch this file and display the data.
 
 ## Architecture
 
