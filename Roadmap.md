@@ -1,39 +1,28 @@
 # Roadmap
 
 ## ~~v1.0.0 — Initial Release~~ ✅
+## ~~v1.1.0 — Polish & Stability~~ ✅
+## ~~v1.2.0 — Enhanced Monitoring~~ ✅
+## ~~v2.0.0 — Multi-Platform~~ ✅ Released
 
-## ~~v1.1.0 — Polish & Stability~~ ✅ Released
+All 13 planned issues have been completed.
 
-| Issue | Title | Status |
+| Platform | Type | Status |
 |---|---|---|
-| [#1](https://github.com/delfour-co/claude-pulse/issues/1) | Custom panel icon | ✅ Done |
-| [#2](https://github.com/delfour-co/claude-pulse/issues/2) | Stale agent cleanup | ✅ Done |
-| [#3](https://github.com/delfour-co/claude-pulse/issues/3) | Events file rotation | ✅ Done |
-| [#4](https://github.com/delfour-co/claude-pulse/issues/4) | Publish to GNOME Extensions | Open |
-| [#5](https://github.com/delfour-co/claude-pulse/issues/5) | Preferences UI | ✅ Done |
+| GNOME Shell 45+ | Extension | ✅ Stable |
+| Hyprland / Sway | Waybar module | ✅ Stable |
+| Hyprland / Sway | Quickshell widget | ✅ Beta |
+| KDE Plasma 6 | Plasmoid | ✅ Beta |
 
-## ~~v1.2.0 — Enhanced Monitoring~~ ✅ Released
+## What's next?
 
-| Issue | Title | Status |
-|---|---|---|
-| [#6](https://github.com/delfour-co/claude-pulse/issues/6) | Show agent summary in notifications | ✅ Done |
-| [#7](https://github.com/delfour-co/claude-pulse/issues/7) | Session history view | ✅ Done |
-| [#8](https://github.com/delfour-co/claude-pulse/issues/8) | Configurable notifications (start/stop) | ✅ Done |
-| [#9](https://github.com/delfour-co/claude-pulse/issues/9) | Display model name | ✅ Done |
-| [#10](https://github.com/delfour-co/claude-pulse/issues/10) | Click to open project directory | ✅ Done |
+The project is open for community contributions. Ideas for future development:
 
-## v2.0.0 — Multi-Platform
+- **macOS support** — Menu bar app
+- **Windows support** — System tray app
+- **Web dashboard** — Real-time browser-based monitoring
+- **Metrics export** — Prometheus/Grafana integration
+- **Agent cost tracking** — Token usage per agent
+- **Team monitoring** — Aggregate view across team members
 
-Focus: bring Claude Pulse to other Linux desktop environments.
-
-| Issue | Title | Priority |
-|---|---|---|
-| [#11](https://github.com/delfour-co/claude-pulse/issues/11) | KDE Plasma widget | Medium |
-| [#12](https://github.com/delfour-co/claude-pulse/issues/12) | Hyprland/Sway via Waybar | Medium |
-| [#13](https://github.com/delfour-co/claude-pulse/issues/13) | Quickshell widget | Low |
-
-The hook script and events format are designed to be reusable across platforms. Each new frontend reads the same `~/.local/share/claude-pulse/events.jsonl` file.
-
-## Contributing
-
-Want to help? Check the [issues labeled "help wanted"](https://github.com/delfour-co/claude-pulse/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) or ["good first issue"](https://github.com/delfour-co/claude-pulse/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+Want to contribute? Check [CONTRIBUTING.md](https://github.com/delfour-co/claude-pulse/blob/main/CONTRIBUTING.md) or open a [discussion](https://github.com/delfour-co/claude-pulse/discussions).
