@@ -1,5 +1,7 @@
 # Roadmap
 
+## ~~v1.0.0 — Initial Release~~ ✅
+
 ## ~~v1.1.0 — Polish & Stability~~ ✅ Released
 
 | Issue | Title | Status |
@@ -10,17 +12,15 @@
 | [#4](https://github.com/delfour-co/claude-pulse/issues/4) | Publish to GNOME Extensions | Open |
 | [#5](https://github.com/delfour-co/claude-pulse/issues/5) | Preferences UI | ✅ Done |
 
-## v1.2.0 — Enhanced Monitoring
+## ~~v1.2.0 — Enhanced Monitoring~~ ✅ Released
 
-Focus: richer information and more control over what you see.
-
-| Issue | Title | Priority |
+| Issue | Title | Status |
 |---|---|---|
-| [#6](https://github.com/delfour-co/claude-pulse/issues/6) | Show agent description/prompt | Medium |
-| [#7](https://github.com/delfour-co/claude-pulse/issues/7) | Session history view | Low |
-| [#8](https://github.com/delfour-co/claude-pulse/issues/8) | Configurable notifications | Medium |
-| [#9](https://github.com/delfour-co/claude-pulse/issues/9) | Display model name | Low |
-| [#10](https://github.com/delfour-co/claude-pulse/issues/10) | Click to open project directory | Low |
+| [#6](https://github.com/delfour-co/claude-pulse/issues/6) | Show agent summary in notifications | ✅ Done |
+| [#7](https://github.com/delfour-co/claude-pulse/issues/7) | Session history view | ✅ Done |
+| [#8](https://github.com/delfour-co/claude-pulse/issues/8) | Configurable notifications (start/stop) | ✅ Done |
+| [#9](https://github.com/delfour-co/claude-pulse/issues/9) | Display model name | ✅ Done |
+| [#10](https://github.com/delfour-co/claude-pulse/issues/10) | Click to open project directory | ✅ Done |
 
 ## v2.0.0 — Multi-Platform
 
