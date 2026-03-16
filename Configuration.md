@@ -2,98 +2,66 @@
 
 ## Preferences Dialog
 
-Claude Pulse has a built-in preferences dialog accessible from the **GNOME Extensions** app. Click the settings gear icon next to Claude Pulse.
+Open from the **cog icon** in the dropdown footer, or from the GNOME Extensions app.
 
-### Available settings
+### Appearance
 
 | Setting | Default | Description |
 |---|---|---|
-| **Enable notifications** | On | Show desktop notifications when agents finish |
-| **Stale agent timeout** | 30 min | Auto-remove agents running longer than this. 0 = disabled |
-| **Max events file size** | 100 KB | Truncate events file when idle and exceeding this size. 0 = disabled |
+| **Theme** | Default | Visual theme: Default, Compact, Cyberpunk, Tron. See [Themes](Themes). |
+
+### Notifications
+
+6 toggles to control which events trigger desktop notifications:
+
+| Setting | Default | Description |
+|---|---|---|
+| **Agent finished** | On | When a subagent completes (includes result summary) |
+| **Agent started** | Off | When a new subagent is spawned |
+| **Context compaction** | Off | When Claude Code compacts its context window |
+| **Tool error** | Off | When a tool call fails |
+| **Task completed** | Off | When a task is marked done |
+| **Claude Code alerts** | Off | Relay Claude Code's own notifications |
+
+### Cleanup
+
+| Setting | Default | Description |
+|---|---|---|
+| **Stale agent timeout** | 30 min | Auto-remove agents older than this. 0 = disabled |
+| **Max events file size** | 100 KB | Truncate events file when idle. 0 = disabled |
 
 Settings are stored via GSettings and persist across sessions.
 
 ### Command-line access
 
-You can also read/write settings via `gsettings`:
-
 ```bash
-# View all settings
+# List all settings
 gsettings list-keys org.gnome.shell.extensions.claude-pulse
 
-# Get a value
-gsettings get org.gnome.shell.extensions.claude-pulse stale-agent-timeout
-
-# Set a value (in seconds)
+# Examples
+gsettings set org.gnome.shell.extensions.claude-pulse theme 'cyberpunk'
+gsettings set org.gnome.shell.extensions.claude-pulse notify-agent-stop false
 gsettings set org.gnome.shell.extensions.claude-pulse stale-agent-timeout 3600
 ```
 
 ## Multi-Profile Support
 
-Claude Pulse automatically detects all Claude Code configuration directories:
+Claude Pulse auto-detects all Claude Code configuration directories:
 
-| Directory | Auto-assigned profile |
+| Directory | Profile tag |
 |---|---|
-| `~/.claude` | `pro` |
-| `~/.claude-perso` | `perso` |
-| `~/.claude-work` | `work` |
-| `~/.claude-<name>` | `<name>` |
+| `~/.claude` | `[pro]` |
+| `~/.claude-perso` | `[perso]` |
+| `~/.claude-<name>` | `[<name>]` |
 
-Each profile gets its own `CLAUDE_PROFILE` environment variable in the hook command. Events are tagged with the profile name and displayed in the dropdown menu.
-
-### How it works
-
-The install script configures each Claude Code settings file with a hook command like:
-
-```json
-{
-    "hooks": {
-        "SubagentStart": [{
-            "hooks": [{
-                "type": "command",
-                "command": "CLAUDE_PROFILE=perso /home/user/.local/bin/claude-pulse-hook.sh"
-            }]
-        }]
-    }
-}
-```
-
-### Adding a new profile
-
-If you create a new Claude Code configuration (e.g. `~/.claude-client`), re-run the install script:
-
-```bash
-bash scripts/install.sh
-```
+Re-run `bash scripts/install.sh` after adding a new Claude Code profile.
 
 ## Events File
 
-Events are stored at:
+Location: `~/.local/share/claude-pulse/events.jsonl`
 
-```
-~/.local/share/claude-pulse/events.jsonl
-```
+- Purged on each extension startup (clean slate)
+- Auto-truncated when idle and exceeding max size
+- One JSON object per line, 13 event types
 
-### File format
-
-Each line is a JSON object:
-
-```json
-{"event":"SubagentStart","agent_id":"...","agent_type":"Explore","session_id":"...","cwd":"...","timestamp":"...","profile":"pro"}
-{"event":"SubagentStop","agent_id":"...","agent_type":"Explore","session_id":"...","cwd":"...","timestamp":"...","profile":"pro"}
-{"event":"SessionStart","session_id":"...","cwd":"...","timestamp":"...","model":"claude-sonnet-4-6","profile":"pro"}
-{"event":"SessionEnd","session_id":"...","cwd":"...","timestamp":"...","profile":"pro"}
-```
-
-### Auto-rotation
-
-When no agents or sessions are active and the file exceeds the configured max size (default 100 KB), the extension automatically truncates it. This prevents unbounded growth.
-
-### Manual reset
-
-```bash
-rm ~/.local/share/claude-pulse/events.jsonl
-```
-
-The extension will recreate it automatically.
+See [Metrics](Metrics) for the full event format.
