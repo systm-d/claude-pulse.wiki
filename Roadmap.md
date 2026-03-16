@@ -9,19 +9,8 @@
 | v1.2.0 | Agent summaries, session history, model name, click-to-open |
 | v2.1.0 | 13 event types, tool stats, error tracking, compaction alerts, tasks |
 | v2.2.0 | 4 themes, per-event notifications, compact UI |
-| v2.3.x | Redesigned dropdown, SVG icons, profile badges, session visibility fix, styled metrics |
-
-## Planned — v3.0
-
-| Feature | Description | Effort |
-|---|---|---|
-| **Exact cost tracking** | Parse transcript JSONL for token usage, apply pricing table | Medium |
-| **Context health** | Gauge based on compaction frequency + transcript token counts | Medium |
-| **Git branch display** | Show branch name from cwd in hook (`git rev-parse`) | Low |
-| **Agent tree hierarchy** | Infer parent from `transcript_path` in SubagentStart | Low |
-| **Auto-DND** | Toggle GNOME Do Not Disturb when agents are active | Very low |
-| **Sound alerts** | Play system sound on agent finish (GSound/canberra) | Low |
-| **Keyboard shortcut** | Super+P to toggle dropdown (`Main.wm.addKeybinding`) | Medium |
+| v2.3.x | Redesigned dropdown, SVG icons, profile badges, styled metrics |
+| v3.0.0 | **Exact cost tracking, context health, git branch, auto-DND, sound, keyboard shortcut** |
 
 ## Planned — v3.1+
 
