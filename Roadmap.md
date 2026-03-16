@@ -1,35 +1,27 @@
 # Roadmap
 
-## Completed
+## v1.0.0 ✅ Released
 
-| Milestone | Highlights |
-|---|---|
-| v1.0.0 | Panel indicator, dropdown menu, notifications, multi-profile |
-| v1.1.0 | Activity graph, custom icon, preferences, stale cleanup, file rotation |
-| v1.2.0 | Agent summaries, session history, model name, click-to-open |
-| v2.1.0 | 13 event types, tool stats, error tracking, compaction alerts, tasks |
-| v2.2.0 | 4 themes, per-event notifications, compact UI |
-| v2.3.x | Redesigned dropdown, SVG icons, profile badges, styled metrics |
-| v3.0.0 | **Exact cost tracking, context health, git branch, auto-DND, sound, keyboard shortcut** |
+Full-featured GNOME Shell extension with:
+- Panel indicator, activity graph, 4 themes
+- 13 event types, tool stats, error tracking
+- Exact cost tracking, context health
+- Git branch, auto-DND, sound, keyboard shortcut
+- Custom icons, profile badges, multi-profile
+- Preferences dialog, stale cleanup, file rotation
 
-## Planned — v3.1+
+## Future Ideas
 
 | Feature | Description |
 |---|---|
-| Daily digest | systemd timer + bash/jq → notification + Markdown summary |
-| Slack/Discord webhook | curl in hook on SessionEnd |
-| Project heatmap | Aggregate tool usage per project, persist in stats.json |
-| Export CSV/Markdown | Script to export session history |
+| Daily digest | systemd timer + bash/jq → notification + Markdown |
+| Slack/Discord webhook | Hook-based external notifications |
+| Project heatmap | Tool usage per project |
+| Web dashboard | Local server with Chart.js + SSE |
+| Session timeline | Interactive event replay |
+| Agent tree | Parent-child agent relationships |
 
-## Future — v4.0
-
-| Feature | Description |
-|---|---|
-| Web dashboard | Local server (Chart.js + SSE), `claude-pulse dashboard` |
-| Session timeline | Interactive replay of events |
-| Prometheus exporter | /metrics endpoint for Grafana |
-
-## Open — Community
+## Community
 
 | # | Title |
 |---|---|
@@ -37,5 +29,3 @@
 | [#11](https://github.com/delfour-co/claude-pulse/issues/11) | KDE Plasma widget |
 | [#12](https://github.com/delfour-co/claude-pulse/issues/12) | Hyprland/Sway Waybar module |
 | [#13](https://github.com/delfour-co/claude-pulse/issues/13) | Quickshell widget |
-
-Contribute: [CONTRIBUTING.md](https://github.com/delfour-co/claude-pulse/blob/main/CONTRIBUTING.md)

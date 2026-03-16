@@ -1,8 +1,8 @@
 # Claude Pulse
 
-Real-time observability for Claude Code agents, right in your GNOME desktop.
+Real-time observability for Claude Code agents on your GNOME desktop.
 
-## Quick Links
+## Documentation
 
 - [Installation](Installation)
 - [How It Works](How-It-Works)
@@ -10,34 +10,23 @@ Real-time observability for Claude Code agents, right in your GNOME desktop.
 - [Cost Tracking](Cost-Tracking)
 - [Themes](Themes)
 - [Activity Graph](Activity-Graph)
-- [Metrics & Observability](Metrics)
+- [Metrics](Metrics)
 - [Troubleshooting](Troubleshooting)
 - [Development Guide](Development-Guide)
 - [Roadmap](Roadmap)
 
-## Overview
+## Features
 
-Claude Pulse hooks into Claude Code's lifecycle events and displays a live dashboard in your GNOME top panel.
-
-**v3.0 highlights:**
-- **Exact cost tracking** — real token counts from transcripts, per-session cost display
-- **Context health** — context window usage % at compaction time
-- **Git branch** — branch name on agents and sessions
-- **Auto-DND** — toggle GNOME Do Not Disturb while agents run
-- **Sound alerts** — system sound on agent finish
-- **Super+P** — keyboard shortcut to toggle dropdown
-
-**Core features:**
-- Live agent count with custom SVG pulse icon
-- Activity graph with Catmull-Rom curves, gradient fills, glow effects
-- 4 visual themes (Default, Compact, Cyberpunk, Tron)
-- Custom SVG icons, profile badge pills
+- Panel indicator with live agent/session count
+- Activity graph with smooth curves and 4 themes (Default, Compact, Cyberpunk, Tron)
+- Exact cost tracking from transcript token counts
+- Context health indicator at compaction time
+- Git branch display on agents and sessions
 - Tool usage stats, error tracking, compaction alerts
-- Per-session metrics with cost, tools, context health
+- Per-session metrics (cost, tools, errors, ctx%)
 - 6 configurable notification types
-- Multi-profile support (auto-detects `~/.claude*`)
-- Click agents to open project directory
+- Auto-DND, sound alerts, Super+P shortcut
+- Custom SVG icons, profile badges
+- Multi-profile, click-to-open, preferences dialog
 
-**Stack:** GJS, Cairo, GSettings, inotify, Bash+jq hooks
-
-**Supports:** GNOME Shell 45–49
+**GNOME Shell 45–49** · **Stack:** GJS, Cairo, GSettings, inotify, Bash+jq
