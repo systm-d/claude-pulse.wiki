@@ -19,15 +19,17 @@ Real-time observability for Claude Code agents, right in your GNOME desktop.
 Claude Pulse hooks into Claude Code's lifecycle events (13 event types) and displays a live dashboard in your GNOME top panel.
 
 **At a glance:**
-- Live agent count with custom icon
+- Live agent count with custom SVG pulse icon
 - Activity graph with smooth Catmull-Rom curves, gradient fills, glow effects
-- 4 visual themes (Default, Compact, Cyberpunk, Tron)
+- 4 visual themes (Default, Compact, Cyberpunk, Tron) — all fully themed
+- Custom SVG icons: agent (robot), session (console), GitHub, settings (cog)
+- Profile badges (colored pills) on agents and sessions
 - Tool usage stats, error tracking, context compaction alerts
 - Per-session metrics: tools, errors, compactions, tasks, prompts, agents
 - 6 configurable notification types
 - Multi-profile support (auto-detects all `~/.claude*` directories)
 - Click agents to open project directory
-- Stale cleanup and file rotation
+- Events purge on startup, stale cleanup, file rotation
 
 **Stack:** GJS, Cairo, GSettings, inotify, Bash+jq hooks
 
