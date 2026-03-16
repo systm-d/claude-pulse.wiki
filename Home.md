@@ -7,6 +7,7 @@ Real-time observability for Claude Code agents, right in your GNOME desktop.
 - [Installation](Installation)
 - [How It Works](How-It-Works)
 - [Configuration](Configuration)
+- [Cost Tracking](Cost-Tracking)
 - [Themes](Themes)
 - [Activity Graph](Activity-Graph)
 - [Metrics & Observability](Metrics)
@@ -16,20 +17,26 @@ Real-time observability for Claude Code agents, right in your GNOME desktop.
 
 ## Overview
 
-Claude Pulse hooks into Claude Code's lifecycle events (13 event types) and displays a live dashboard in your GNOME top panel.
+Claude Pulse hooks into Claude Code's lifecycle events and displays a live dashboard in your GNOME top panel.
 
-**At a glance:**
+**v3.0 highlights:**
+- **Exact cost tracking** — real token counts from transcripts, per-session cost display
+- **Context health** — context window usage % at compaction time
+- **Git branch** — branch name on agents and sessions
+- **Auto-DND** — toggle GNOME Do Not Disturb while agents run
+- **Sound alerts** — system sound on agent finish
+- **Super+P** — keyboard shortcut to toggle dropdown
+
+**Core features:**
 - Live agent count with custom SVG pulse icon
-- Activity graph with smooth Catmull-Rom curves, gradient fills, glow effects
-- 4 visual themes (Default, Compact, Cyberpunk, Tron) — all fully themed
-- Custom SVG icons: agent (robot), session (console), GitHub, settings (cog)
-- Profile badges (colored pills) on agents and sessions
-- Tool usage stats, error tracking, context compaction alerts
-- Per-session metrics: tools, errors, compactions, tasks, prompts, agents
+- Activity graph with Catmull-Rom curves, gradient fills, glow effects
+- 4 visual themes (Default, Compact, Cyberpunk, Tron)
+- Custom SVG icons, profile badge pills
+- Tool usage stats, error tracking, compaction alerts
+- Per-session metrics with cost, tools, context health
 - 6 configurable notification types
-- Multi-profile support (auto-detects all `~/.claude*` directories)
+- Multi-profile support (auto-detects `~/.claude*`)
 - Click agents to open project directory
-- Events purge on startup, stale cleanup, file rotation
 
 **Stack:** GJS, Cairo, GSettings, inotify, Bash+jq hooks
 
